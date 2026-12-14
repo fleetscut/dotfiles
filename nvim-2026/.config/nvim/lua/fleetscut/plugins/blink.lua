@@ -1,7 +1,5 @@
 local blink = require("blink.cmp")
 
-blink.build():wait(10000)
-
 blink.setup({
 	keymap = {
 		preset = "default",
@@ -87,4 +85,15 @@ blink.setup({
 	signature = {
 		enabled = true,
 	},
+	-- blink v2 (main) has no prebuilt binaries, so the Rust matcher is compiled
+	-- locally. Use the Lua matcher silently until that build exists.
+	fuzzy = {
+		implementation = "prefer_rust",
+	},
 })
+
+-- First install, or an update made outside :PackUpdate: build in the background
+-- (cargo takes a minute or two). The Rust matcher is used from the next start.
+if not blink.library_available() then
+	blink.build()
+end

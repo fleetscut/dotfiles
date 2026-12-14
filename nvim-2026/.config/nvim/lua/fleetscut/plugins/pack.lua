@@ -22,6 +22,12 @@ vim.api.nvim_create_autocmd("PackChanged", {
 			vim.cmd("TSUpdate")
 		end
 
+		-- Rebuild blink.cmp's Rust fuzzy matcher for the new revision (async;
+		-- first installs are handled in plugins/blink.lua once it is loaded)
+		if name == "blink.cmp" and kind == "update" then
+			require("blink.cmp").build()
+		end
+
 		-- Compile libfzf.so. Synchronous on install so the extension can load
 		-- in the same startup; async on update.
 		if name == "telescope-fzf-native.nvim" and (kind == "install" or kind == "update") then
