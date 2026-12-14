@@ -7,7 +7,7 @@ local actions = require("telescope.actions")
 
 require("telescope").setup({
 	defaults = {
-		prompt_pefix = "> ",
+		prompt_prefix = "> ",
 		selection_caret = "> ",
 		path_display = { "smart" },
 		file_ignore_patterns = {
@@ -155,19 +155,6 @@ require("telescope").setup({
 		-- builtin picker
 	},
 	extensions = {
-		file_browser = {
-			theme = "ivy",
-			-- disables netrw and use telescope-file-browser in its place
-			hijack_netrw = true,
-			mappings = {
-				["i"] = {
-					-- your custom insert mode mappings
-				},
-				["n"] = {
-					-- your custom normal mode mappings
-				},
-			},
-		},
 		["ui-select"] = {
 			require("telescope.themes").get_dropdown(),
 		},
@@ -182,8 +169,6 @@ require("telescope").setup({
 })
 
 telescope.load_extension("fzf")
-telescope.load_extension("file_browser")
 telescope.load_extension("ui-select")
-telescope.load_extension("luasnip")
---
+
 require('fleetscut.keymaps.telescope')

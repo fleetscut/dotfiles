@@ -1,4 +1,4 @@
-local opts = { noremap = true, silent = true, buffer = bufnr }
+local opts = { silent = true }
 local harpoon = require("miniharp")
 
 vim.keymap.set("n", "<leader>a", harpoon.toggle_file, opts)

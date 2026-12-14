@@ -1,3 +1,9 @@
+-- Build hooks + :Pack* commands; must come before vim.pack.add()
+require("fleetscut.plugins.pack")
+
+-- Must be set before vim-tmux-navigator loads
+vim.g.tmux_navigator_disable_when_zoomed = 1
+
 vim.pack.add({
 	-- Deps
 	"https://github.com/nvim-lua/plenary.nvim",
@@ -9,22 +15,16 @@ vim.pack.add({
 		version = "main",
 	},
 	"https://github.com/nvim-treesitter/nvim-treesitter-context",
-	-- "https://github.com/JoosepAlviste/nvim-ts-context-commentstring",
-	-- "https://github.com/nvim-treesitter/playground",
 	"https://github.com/windwp/nvim-ts-autotag",
-	"https://github.com/drybalka/tree-climber.nvim",
 
 	"https://github.com/nvim-tree/nvim-web-devicons",
 
 	"https://github.com/mbbill/undotree",
-	--
+
 	-- Telescope
 	"https://github.com/nvim-telescope/telescope.nvim",
 	"https://github.com/nvim-telescope/telescope-fzf-native.nvim",
-	"https://github.com/nvim-telescope/telescope-file-browser.nvim",
 	"https://github.com/nvim-telescope/telescope-ui-select.nvim",
-	"https://github.com/nvim-telescope/telescope-symbols.nvim",
-	"https://github.com/benfowler/telescope-luasnip.nvim",
 
 	"https://github.com/hedyhli/outline.nvim",
 
@@ -49,11 +49,6 @@ vim.pack.add({
 	"https://github.com/kristijanhusak/vim-dadbod-ui",
 	"https://github.com/kristijanhusak/vim-dadbod-completion",
 
-	-- noice
-	"https://github.com/MunifTanjim/nui.nvim",
-	"https://github.com/rcarriga/nvim-notify",
-	"https://github.com/folke/noice.nvim",
-
 	"https://github.com/tpope/vim-fugitive",
 
 	"https://github.com/lewis6991/gitsigns.nvim",
@@ -68,21 +63,19 @@ vim.pack.add({
 	"https://github.com/HiPhish/rainbow-delimiters.nvim",
 
 	"https://github.com/Kicamon/markdown-table-mode.nvim",
-	"https://github.com/alexghergh/nvim-tmux-navigation",
 
-	"https://github.com/ray-x/lsp_signature.nvim",
+	-- Pairs with the christoomey/vim-tmux-navigator TPM plugin in tmux.conf
+	"https://github.com/christoomey/vim-tmux-navigator",
 
-	"https://github.com/EskelinenAntti/omarchy-theme-loader.nvim",
-	"https://github.com/folke/tokyonight.nvim",
-	"https://github.com/bjarneo/aether.nvim",
-	"https://github.com/bjarneo/hackerman.nvim",
+	"https://github.com/theholocoder/omarchy-pack-theme.nvim",
 })
 
+require("fleetscut.plugins.themes")
 require("fleetscut.plugins.telescope")
 require("fleetscut.plugins.outline")
+require("fleetscut.plugins.lazydev")
 require("fleetscut.plugins.lsp")
 require("fleetscut.plugins.treesitter")
-require("fleetscut.plugins.noice")
 require("fleetscut.plugins.blink")
 require("fleetscut.plugins.mini")
 require("fleetscut.plugins.colorizer")

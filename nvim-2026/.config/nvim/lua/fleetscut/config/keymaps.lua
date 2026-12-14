@@ -1,4 +1,4 @@
-local opts = { noremap = true, silent = true, buffer = bufnr }
+local opts = { silent = true }
 
 --vim.keymap.set("n", "<Leader>h", ":wincmd h<CR>", opts)
 --vim.keymap.set("n", "<Leader>l", ":wincmd l<CR>", opts)
@@ -26,9 +26,8 @@ vim.keymap.set("v", ">", ">gv", opts)
 vim.keymap.set("n", "<Leader>vv", ":Ex<CR>", opts)
 
 -- Black Hole register delete
-vim.keymap.set("x", "<Leader>p", '"_dP', opts)
 vim.keymap.set("n", "<Leader>d", '"_dd', opts)
-vim.keymap.set("v", "<Leader>d", '"_dd', opts)
+vim.keymap.set("v", "<Leader>d", '"_d', opts)
 
 -- Yank to clipboard
 vim.keymap.set("n", "<Leader>y", '"+y', opts)
@@ -36,7 +35,8 @@ vim.keymap.set("v", "<Leader>y", '"+y', opts)
 
 -- Paste from clipboard
 vim.keymap.set("n", "<Leader>p", '"+p', opts)
-vim.keymap.set("v", "<Leader>p", '"+p', opts)
+-- Replace selection with clipboard without clobbering the unnamed register
+vim.keymap.set("x", "<Leader>p", '"_d"+P', opts)
 
 -- Yank file
 vim.keymap.set("n", "<Leader>Y", 'ggVG"+y', opts)
@@ -45,6 +45,8 @@ vim.keymap.set("n", "<Leader>Y", 'ggVG"+y', opts)
 vim.keymap.set("v", "J", ":m '>+1<CR>gv=gv", opts)
 vim.keymap.set("v", "K", ":m '<-2<CR>gv=gv", opts)
 
-vim.keymap.set("n", "<Leader>lf", ":lua vim.lsp.buf.format({ async = true })<CR>", opts)
+vim.keymap.set("n", "<Leader>lf", function()
+	require("conform").format({ async = true, lsp_format = "fallback" })
+end, { desc = "Format buffer" })
 
-vim.keymap.set("n", "<Leader>re", ":restart", opts)
+vim.keymap.set("n", "<Leader>re", "<Cmd>restart<CR>", opts)

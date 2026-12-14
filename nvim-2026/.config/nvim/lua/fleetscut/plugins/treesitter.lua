@@ -1,143 +1,87 @@
-require("nvim-treesitter").setup({
-	-- A list of parser names, or "all"
-	ensure_installed = {
-		"awk",
-		"bash",
-		"c",
-		"cmake",
-		"comment",
-		"cpp",
-		"css",
-		"csv",
-		"diff",
-		"dockerfile",
-		"git_config",
-		"git_rebase",
-		"gitattributes",
-		"gitcommit",
-		"gitignore",
-		"glsl",
-		"gpg",
-		"graphql",
-		"html",
-		"http",
-		"ini",
-		"java",
-		"javascript",
-		"jq",
-		"jsdoc",
-		"json",
-		"json5",
-		"latex",
-		"lua",
-		"make",
-		"markdown",
-		"markdown_inline",
-		"ninja",
-		"passwd",
-		"python",
-		"regex",
-		"rust",
-		"sql",
-		"tsx",
-		"typescript",
-		"vim",
-		"vimdoc",
-		"xml",
-		"query",
-	},
-	--
-	-- Install parsers synchronously (only applied to `ensure_installed`)
-	sync_install = false,
+-- nvim-treesitter `main` branch: setup() only takes install_dir. Parsers are
+-- installed explicitly and highlighting/indent are started per buffer.
+local ts = require("nvim-treesitter")
 
-	-- Automatically install missing parsers when entering buffer
-	auto_install = true,
+local parsers = {
+	"awk",
+	"bash",
+	"c",
+	"cmake",
+	"comment",
+	"cpp",
+	"css",
+	"csv",
+	"diff",
+	"dockerfile",
+	"git_config",
+	"git_rebase",
+	"gitattributes",
+	"gitcommit",
+	"gitignore",
+	"glsl",
+	"go",
+	"gomod",
+	"gpg",
+	"graphql",
+	"html",
+	"http",
+	"ini",
+	"java",
+	"javascript",
+	"jq",
+	"jsdoc",
+	"json",
+	"json5",
+	"latex",
+	"lua",
+	"luadoc",
+	"make",
+	"markdown",
+	"markdown_inline",
+	"ninja",
+	"passwd",
+	"python",
+	"query",
+	"regex",
+	"rust",
+	"sql",
+	"toml",
+	"tsx",
+	"typescript",
+	"vim",
+	"vimdoc",
+	"xml",
+	"yaml",
+}
 
-	-- List of parsers to ignore installing (for "all")
-	ignore_install = { "" },
+-- No-op for parsers that are already installed; runs asynchronously.
+ts.install(parsers)
 
-	highlight = {
-		-- `false` will disable the whole extension
-		enable = true,
+-- Filetypes whose treesitter indent is worse than the regex indent
+local no_ts_indent = { python = true }
 
-		-- NOTE: these are the names of the parsers and not the filetype. (for example if you want to
-		-- disable highlighting for the `tex` filetype, you need to include `latex` in this list as this is
-		-- the name of the parser)
-		-- list of language that will be disabled
-		disable = { "properties" },
-
-		-- Setting this to true will run `:h syntax` and tree-sitter at the same time.
-		-- Set this to `true` if you depend on 'syntax' being enabled (like for indentation).
-		-- Using this option may slow down your editor, and you may see some duplicate highlights.
-		-- Instead of true it can also be a list of languages
-		additional_vim_regex_highlighting = {},
-	},
-	autopairs = {
-		enable = true,
-	},
-	indent = {
-		enable = true,
-		disable = { "python" },
-	},
-	incremental_selection = {
-		enable = true,
-	},
-	content_commentstring = {
-		enable = true,
-		enable_autocmd = true,
-	},
-	autoag = {
-		enable = true,
-		disable = { "" },
-	},
-	-- rainbow = {
-	-- 	enable = true,
-	-- 	query = "rainbow-parens",
-	-- 	strategy = require("ts-rainbow").strategy.global,
-	-- 	disable = { "" },
-	-- },
-	-- playground = {
-	--     enable = true,
-	-- },
+vim.api.nvim_create_autocmd("FileType", {
+	group = vim.api.nvim_create_augroup("fleetscut_treesitter", { clear = true }),
+	callback = function(args)
+		local lang = vim.treesitter.language.get_lang(args.match)
+		if not lang or not vim.treesitter.language.add(lang) then
+			return
+		end
+		if not pcall(vim.treesitter.start, args.buf, lang) then
+			return
+		end
+		vim.wo[0][0].foldmethod = "expr"
+		vim.wo[0][0].foldexpr = "v:lua.vim.treesitter.foldexpr()"
+		if not no_ts_indent[args.match] then
+			vim.bo[args.buf].indentexpr = "v:lua.require'nvim-treesitter'.indentexpr()"
+		end
+	end,
 })
 
 require("treesitter-context").setup({
-	opts = {
-		enable = true, -- Enable this plugin (Can be enabled/disabled later via commands)
-		max_lines = 0, -- How many lines the window should span. Values <= 0 mean no limit.
-		trim_scope = "outer", -- Which context lines to discard if `max_lines` is exceeded. Choices: 'inner', 'outer'
-		patterns = { -- Match patterns for TS nodes. These get wrapped to match at word boundaries.
-			-- For all filetypes
-			-- Note that setting an entry here replaces all other patterns for this entry.
-			-- By setting the 'default' entry below, you can control which nodes you want to
-			-- appear in the context window.
-			default = {
-				"class",
-				"function",
-				"method",
-				"for", -- These won't appear in the context
-				"while",
-				"if",
-				"switch",
-				"case",
-			},
-			-- Example for a specific filetype.
-			-- If a pattern is missing, *open a PR* so everyone can benefit.
-			--   rust = {
-			--       'impl_item',
-			--   },
-		},
-		exact_patterns = {
-			-- Example for a specific filetype with Lua patterns
-			-- Treat patterns.rust as a Lua pattern (i.e "^impl_item$" will
-			-- exactly match "impl_item" only)
-			-- rust = true,
-		},
-
-		-- [!] The options below are exposed but shouldn't require your attention,
-		--     you can safely ignore them.
-
-		zindex = 20, -- The Z-index of the context window
-		mode = "cursor", -- Line used to calculate context. Choices: 'cursor', 'topline'
-	},
+	enable = true,
+	max_lines = 0,
+	trim_scope = "outer",
+	zindex = 20,
+	mode = "cursor",
 })

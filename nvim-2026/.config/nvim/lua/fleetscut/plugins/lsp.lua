@@ -9,14 +9,16 @@ lint.linters_by_ft = {
 }
 
 vim.api.nvim_create_autocmd({ "BufWritePost", "BufReadPost", "InsertLeave" }, {
+	group = vim.api.nvim_create_augroup("fleetscut_lint", { clear = true }),
 	callback = function()
-		lint.try_lint()
+		-- Do not warn when a linter (e.g. eslint_d) is not installed
+		lint.try_lint(nil, { ignore_errors = true })
 	end,
 })
 
-vim.keymap.set("n", "<leader>l", function()
+vim.keymap.set("n", "<leader>ll", function()
 	lint.try_lint()
-end, { desc = "lint file" })
+end, { desc = "Lint file" })
 
 local conform = require("conform")
 conform.setup({
@@ -25,22 +27,17 @@ conform.setup({
 		python = { "black" },
 		-- rust = { "rustfmt", lsp_format = "fallback" },
 		javascript = { "prettierd", "prettier", stop_after_first = true },
+		typescript = { "prettierd", "prettier", stop_after_first = true },
+		javascriptreact = { "prettierd", "prettier", stop_after_first = true },
+		typescriptreact = { "prettierd", "prettier", stop_after_first = true },
 		go = { "gofmt" },
 		-- java google_java_format extra_args = "--aosp"
-		markdown = { "prettier" },
+		markdown = { "prettierd", "prettier", stop_after_first = true },
 	},
 	format_on_save = {
 		timeout_ms = 500,
-		lsp_fallback = true,
-		async = false,
+		lsp_format = "fallback",
 	},
-})
-
-vim.api.nvim_create_autocmd("BufWritePre", {
-	pattern = "*",
-	callback = function(args)
-		require("conform").format({ bufnr = args.buf })
-	end,
 })
 
 require("fleetscut.keymaps.lsp")

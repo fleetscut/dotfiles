@@ -9,7 +9,8 @@
 # load a random theme each time oh-my-zsh is loaded, in which case,
 # to know which specific one was loaded, run: echo $RANDOM_THEME
 # See https://github.com/robbyrussell/oh-my-zsh/wiki/Themes
-ZSH_THEME="simonoff"
+#ZSH_THEME="simonoff"
+ZSH_THEME=""
 
 # Set list of themes to pick from when loading at random
 # Setting this variable when ZSH_THEME=random will cause zsh to load
@@ -68,19 +69,23 @@ ZSH_THEME="simonoff"
 # Add wisely, as too many plugins slow down shell startup.
 plugins=(git zsh-autosuggestions fast-syntax-highlighting)
 
+# Load zsh options, keybindings, and completion
+source /usr/share/omarchy-zsh/shell/zoptions
+# Load shared shell configuration (aliases, functions, environment, tool init)
 export ZSH=$HOME/.oh-my-zsh
 source $ZSH/oh-my-zsh.sh
-source ~/.local/share/omarchy/default/bash/aliases
+unalias ga gd 2>/dev/null
+source /usr/share/omarchy-zsh/shell/all
 
 # Exports
-export JAVA_HOME=/usr/lib/jvm/java-11-openjdk-amd64/
+# export JAVA_HOME=/usr/lib/jvm/java-11-openjdk-amd64/
 export NPM_PACKAGES=$HOME/.npm-packages/bin
 export STARSHIP_CONFIG=$HOME/.config/starship/starship.toml
 export ZK_NOTEBOOK_DIR="$HOME/Documents/notes/zk/"
 
-if command -v mise > /dev/null 2>&1; then
-    eval "$(mise activate zsh)"
-fi
+# if command -v mise > /dev/null 2>&1; then
+#     eval "$(mise activate zsh)"
+# fi
 
 # BUN
 export BUN_INSTALL="$HOME/.bun"
@@ -103,11 +108,11 @@ zle -N edit-command-line
 bindkey -v
 bindkey '^v' edit-command-line
 
-[ -f ~/.fzf.zsh ] && source ~/.fzf.zsh
-if [[ -d /usr/share/fzf ]]; then
-    source /usr/share/fzf/key-bindings.zsh
-    source /usr/share/fzf/completion.zsh
-fi
+# [ -f ~/.fzf.zsh ] && source ~/.fzf.zsh
+# if [[ -d /usr/share/fzf ]]; then
+#     source /usr/share/fzf/key-bindings.zsh
+#     source /usr/share/fzf/completion.zsh
+# fi
 
 export FZF_DEFAULT_COMMAND="fd --hidden --follow --exclude '.git' --exclude 'node_modules' --no-ignore"
 export FZF_CTRL_T_COMMAND="$FZF_DEFAULT_COMMAND"
@@ -179,7 +184,7 @@ if [[ $script_prefix ]]; then
 	source $HOME/.config/machine_configs/${script_prefix}_funcs.sh
 	source $HOME/.config/machine_configs/${script_prefix}_env.sh
 
-	unset $script_prefix
+	unset script_prefix
 fi
 
 if command -v -- lf > /dev/null 2>&1; then

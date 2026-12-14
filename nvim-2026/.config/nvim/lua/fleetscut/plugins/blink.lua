@@ -81,9 +81,6 @@ blink.setup({
 		},
 	},
 
-	appearance = {
-		use_nvim_cmp_as_default = true,
-	},
 	snippets = {
 		preset = "mini_snippets",
 	},

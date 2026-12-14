@@ -9,7 +9,7 @@ require("vim._core.ui2").enable({
 		--msg = "cmd",
 		pager = { height = 0.5 },
 		dialog = { height = 0.5 },
-		cmd = { height = 0.5 },
+		--cmd = { height = 0.5 },
 		msg = { height = 0.5 },
 	},
 })
@@ -33,12 +33,10 @@ vim.opt.incsearch = true
 vim.opt.scrolloff = 10
 vim.opt.termguicolors = true
 vim.opt.signcolumn = "yes"
-vim.opt.listchars:append("eol:$")
 vim.opt.splitbelow = true
 vim.opt.splitright = true
 
-vim.opt.updatetime = 50
-vim.o.timeoutlen = 300
+vim.opt.updatetime = 250
 --vim.opt.colorcolumn = "80"
 
 vim.o.timeoutlen = 500
@@ -48,11 +46,11 @@ vim.g.netrw_liststyle = 3
 vim.g.netrw_banner = 0
 vim.g.netrw_winsize = 25
 
-vim.opt.foldmethod = "expr"
-vim.opt.foldexpr = "nvim_treesitter#foldexpr()"
+-- foldmethod/foldexpr are set per buffer when treesitter starts (plugins/treesitter.lua)
 vim.opt.foldlevelstart = 20
 
 vim.opt.cmdheight = 1
+vim.o.winborder = "rounded"
 
 vim.opt.list = true
 vim.opt.listchars:append("eol:↴")

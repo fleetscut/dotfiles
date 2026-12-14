@@ -1,8 +1,8 @@
-vim.opt.textwidth = 80
-vim.opt.conceallevel = 2
+vim.opt_local.textwidth = 80
+vim.opt_local.conceallevel = 2
 
-vim.cmd("set fo+=t")
-vim.cmd("set fo-=l")
+vim.opt_local.formatoptions:append("t")
+vim.opt_local.formatoptions:remove("l")
 
 -- Run only inside a zk notebook
 -- if require("zk.util").notebook_root(vim.fn.expand("%:p")) ~= nil then

@@ -42,6 +42,6 @@ gitsigns.setup({
         col = 1,
     },
     on_attach = function(bufnr)
-        require("fleetscut.keymaps.gitsigns")
+        require("fleetscut.keymaps.gitsigns")(bufnr)
     end,
 })

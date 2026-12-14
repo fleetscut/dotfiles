@@ -16,10 +16,12 @@ require("mini.indentscope").setup()
 local snippets = require("mini.snippets")
 snippets.setup({
 	snippets = {
-		require("mini.snippets").gen_loader.from_lang(),
+		snippets.gen_loader.from_lang(),
 	},
 })
-snippets.start_lsp_server()
-require("mini.files")
+-- blink.cmp's mini_snippets preset already provides these; start_lsp_server() duplicated them
+require("mini.files").setup()
+-- LSP progress notifications (replaces noice); vim.notify itself is left to ui2
+require("mini.notify").setup()
 
 require("fleetscut.keymaps.mini")

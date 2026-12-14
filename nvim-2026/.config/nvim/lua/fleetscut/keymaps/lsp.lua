@@ -1,14 +1,20 @@
--- vim.keymap.set("n", "gG", ":lua vim.lsp.buf.definition()<CR>", opts)
-vim.keymap.set("n", "gG", ":Telescope lsp_definitions<CR>", opts)
-vim.keymap.set("n", "gD", ":lua vim.lsp.buf.declaration()<CR>", opts)
--- preview definition
--- type definition
--- vim.keymap.set("n", "gR", ":lua vim.lsp.buf.references()<CR>", opts)
-vim.keymap.set("n", "gR", ":Telescope lsp_references<CR>", opts)
-vim.keymap.set("n", "gr", ":lua vim.lsp.buf.rename()<CR>", opts)
-vim.keymap.set("n", "ga", ":lua vim.lsp.buf.code_action()<CR>", opts)
-vim.keymap.set("n", "gs", ":lua vim.lsp.buf.signature_help(true)<CR>", opts)
-vim.keymap.set("n", "gh", ":lua vim.lsp.buf.hover()<CR>", opts)
-vim.keymap.set("n", "gl", ":lua vim.diagnostic.open_float({ border = 'rounded' })<CR>", opts)
+-- Buffer-local LSP keymaps, set only when a server attaches.
+-- Neovim's built-in defaults (grn, gra, grr, gri, grt, gO, K, i_CTRL-S) also remain available.
+vim.api.nvim_create_autocmd("LspAttach", {
+	group = vim.api.nvim_create_augroup("fleetscut_lsp_keymaps", { clear = true }),
+	callback = function(args)
+		local function map(lhs, rhs, desc)
+			vim.keymap.set("n", lhs, rhs, { buffer = args.buf, silent = true, desc = desc })
+		end
 
-vim.keymap.set("n", "<Leader>so", ":Outline<CR>", opts)
+		map("gG", "<Cmd>Telescope lsp_definitions<CR>", "LSP definitions")
+		map("gD", vim.lsp.buf.declaration, "LSP declaration")
+		map("gR", "<Cmd>Telescope lsp_references<CR>", "LSP references")
+		map("ga", vim.lsp.buf.code_action, "LSP code action")
+		map("gs", vim.lsp.buf.signature_help, "LSP signature help")
+		map("gh", vim.lsp.buf.hover, "LSP hover")
+		map("gl", vim.diagnostic.open_float, "Line diagnostics")
+	end,
+})
+
+vim.keymap.set("n", "<Leader>so", "<Cmd>Outline<CR>", { silent = true, desc = "Symbols outline" })
